@@ -79,15 +79,15 @@ In der Einführung haben Sie bereits den größten Teil des Nachrichten-Formats 
 }
 ```
 
-Die Felder `src`, `dest`, `body` und `type` werden sind erforderlich für die Simulation und müssen in Jeder Nachricht vorhanden sein. Zudem kann jede Nachricht optional noch ein Feld `id` und ein Feld `in_reply_to` haben. Mit diesen Feldern könne Nachrichten eindeutige `id`s vergeben werden, und wenn eine Nachricht ein Antwort auf eine bestimmt andere Nachricht darstellt, kann dessen `id` in das `in_reply_to` feld geschrieben werden.
+Die Felder `src`, `dest`, `body` und `type` werden sind erforderlich für die Simulation und müssen in Jeder Nachricht vorhanden sein. Zudem kann jede Nachricht optional noch ein Feld `id` und ein Feld `in_reply_to` in `body` haben. Mit diesen Feldern könne Nachrichten eindeutige `id`s vergeben werden, und wenn eine Nachricht ein Antwort auf eine bestimmt andere Nachricht darstellt, kann dessen `id` in das `in_reply_to` feld geschrieben werden.
 
 ```json
 {
     "src": "server",
     "dest": "client",
-    "id": 3,
-    "in_reply_to": 2,
     "body": {
+        "id": 3,
+        "in_reply_to": 2,
         "type": "world"
     }
 }
@@ -95,7 +95,7 @@ Die Felder `src`, `dest`, `body` und `type` werden sind erforderlich für die Si
 
 Diese Nachricht hat die `id` 3 und ist eine Antwort auf die Nachricht mit der `id` 2. Ids werden von der Simulation selber nicht verarbeitet, aber von den Tests in manchen Aufgaben verwendet, und die Korrekte Handhabung vom `in_reply_to` Feld wird verlangt.
 
-Der `body` einer Nachricht kann neben dem Feld `type` auch noch beliebige weitere Felder enthalten. Diese Felder (inklusive `type`) werden von der Simulation selber auch nicht beachtet, aber die Tests der Aufgaben werden vorgaben machen welche Nachrichtentypen (`type`) es gibt, und welche weiteren Felder im Nachrichteninhalt vorhanden sein müssen.
+Der `body` einer Nachricht kann neben diesen Feldern auch noch beliebige weitere Felder enthalten. Diese Felder (inklusive `type`) werden von der Simulation selber auch nicht beachtet, aber die Tests der Aufgaben werden vorgaben machen welche Nachrichtentypen (`type`) es gibt, und welche weiteren Felder im Nachrichteninhalt vorhanden sein müssen.
 
 [^1]: Ansosten wird die Zeile ggf. nur gepuffert und erst mit einem späteren `print` Aufruf ausgegeben. Sollte Ihr Programm einmal unerklärlicherweise nichts tun, kann das eine Ursache sein. Prüfen Sie, dass Sie immer `flush=True` mitgeben.
 
