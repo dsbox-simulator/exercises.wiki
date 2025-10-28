@@ -45,11 +45,14 @@ print('{"src": "server", "dest": "test", "body": {"type": "hello"}}', flush=True
 
 Wir schicken dem `test` Knoten also eine Nachricht vom Typ `hello`. In der Benutzeroberfläche können sie mit dem Knopf "Restart" die Simulation neu starten (dabei wird auch Ihr Programm mit dem geänderten Code neu geladen). In der Benutzerobefläche sollte nun Ihre Nachricht auftauchen: Zum einen wird Ihre Nachricht in der "Messages" Tabelle aufgelistet. Dort werden alle Nachrichten angezeigt, die Versendet, aber noch nicht Empfangen worden sind[^7]. Zum anderen sehen Sie im Lamport-Diagram einen weißen Punkt zur Zeit wo die Nachricht gesendet wurde. Hierbei werden Sie eventuell eine Merkwürdigkeit entdecken: Manchmal wird die gesendete Nachricht _vor_ der Log-Nachricht auftauchen, und manchmal danach (Sie können auch den Knopf "Restart" mehrmals verwenden um das Phänomen zu beobachten). Und das obwohl wir im Programm definitiv _erst_ die Log-Nachricht schreiben, und _dann_ die `hello` Nachricht. Wie kann das sein? Das hat technische Gründe: Die Simulation liest die standard Ausgabe und standard Fehlerausgabe von jedem Knoten parallel aus, und dabei kann es vorkommen, dass Nachrichten und Log-Zeilen miteinander vertauscht werden.
 
+![Die erste Nachricht](images/02-sent.png)
+
+
 Die Nachricht wurde bisher nur versendet, aber der Empfänger (`test`) hat sie noch nicht empfangen. Das liegt daran, dass die Simulation standardmäßig pausiert startet: Knoten können agieren, Nachrichten senden, Log-Zeilen drucken etc., aber es finden kein Nachrichtenaustausch statt, ohne dass der Benutzer die Simulation fortführt. Drücken Sie den Knopf "Step" um eine einzelne ausstehende Nachricht von der Simulation zustellen zu lassen.
 
-![Der erste Nachrichtenaustausch](images/02-received.png)
+![Der erste Nachrichtenaustausch](images/03-received.png)
 
-Hier sehen Sie jetzt, dass der `test` Knoten die Nachricht empfangen hat, und außerdem sofort eine weitere Nachricht versendet hat. Darunter in der Tabelle sehen sie, dass der Knoten mit der selben Nachricht antwortet, die ihm gesendet wurde (beachten Sie, dass die felder "From" und "To" vertauscht sind). Mit einem weiteren Klick auf "Step" wird auch diese Nachricht zugestellt. Da der `server` Knoten nicht auf diese Nachricht reagiert, wird ab hier nichts weiter geschehen, wenn "Step" geklickt wird. Um diese Nachricht tatsächlich zu lesen, muss unser Programm wiederum ein Zeile einlesen. Danach können wir auch diese Nachricht beispielsweise als Log-Zeile ausgeben und eine weitere Nachricht versenen:
+Hier sehen Sie jetzt, dass der `test` Knoten die Nachricht empfangen hat, und außerdem sofort eine weitere Nachricht versendet hat. Darunter in der Tabelle sehen sie, dass der Knoten mit der selben Nachricht antwortet, die ihm gesendet wurde (beachten Sie, dass die felder "From" und "To" vertauscht sind). Mit einem weiteren Klick auf "Step" wird auch diese Nachricht zugestellt. Da der `server` Knoten nicht auf diese Nachricht reagiert, wird ab hier nichts weiter geschehen, wenn "Step" geklickt wird. Um diese Nachricht tatsächlich zu lesen, muss unser Programm wiederum ein Zeile einlesen. Danach können wir auch diese Nachricht beispielsweise als Log-Zeile ausgeben und eine weitere Nachricht versenden:
 
 
 ```python
@@ -60,7 +63,7 @@ print('{"src": "server", "dest": "test", "body": {"type": "exit"}}', flush=True)
 
 Die Nachricht die hierbei an den `test` Knoten gesendet wird hat den Type `exit`. Für diese Einführung reagiert der Test damit, dass der die Simulation beendet und eine "Erfolgs" Nachricht ausgibt.
 
-![Einführung erfolgreich beended](images/03-finished.png)
+![Einführung erfolgreich beended](images/04-finished.png)
 
 ## Zum Nachrichten-Format
 
