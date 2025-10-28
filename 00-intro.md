@@ -6,7 +6,7 @@ die dann über ihre standard Ein- und Ausgabe Nachrichten im [JSON](https://www.
 
 ## DsBox
 
-Hinweise zur Installation finden Sie [hier](https://git.bs.informatik.uni-siegen.de/breitweiser/DsBox/releases/latest) (nur im Uni Netz/VPN erreichbar)
+Hinweise zur Installation finden Sie [hier](https://git.bs.informatik.uni-siegen.de/dsbox/simulator/releases/latest) (nur im Uni Netz/VPN erreichbar)
 
 Starten Sie den Simulator indem sie `dsbox.exe` oder `dsbox` (unter Linux) ausführen. Dann sollten sie die Benutzeroberfläche sehen.
 
