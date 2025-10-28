@@ -13,6 +13,57 @@ Der Test schickt eine zufällige Anzahl an Nachrichten von zufälligen Quellen m
 
 Tipp: Sie werden in den nächsten Übungen immer Nachrichten dekodieren und manipulieren müssen. Lagern Sie am besten den Code den Sie dazu für diese erste Übung verwenden in eine Datei aus, und schreiben Sie ihn so, dass er einfach wieder verwendbar ist. Das macht Ihnen die nächsten Übungen einfacher.
 
+## Beispiele
+Auf die Nachricht 
+```json
+{
+    "src": "c1",
+    "dest": "s",
+    "body": {
+        "type": "echo",
+        "id": 1,
+        "message": "Number is 42"
+    }
+}
+```
+wird folgende Antwort erwartet:
+```json
+{
+    "src": "s",
+    "dest": "c1",
+    "body": {
+        "type": "echo_ok",
+        "in_reply_to": 1,
+        "message": "Number is 42"
+    }
+}
+```
+
+Auf die Nachricht 
+```json
+{
+    "src": "c2",
+    "dest": "s",
+    "body": {
+        "type": "echo",
+        "id": 3,
+        "message": "Hello"
+    }
+}
+```
+wird folgende Antwort erwartet:
+```json
+{
+    "src": "s",
+    "dest": "c2",
+    "body": {
+        "type": "echo_ok",
+        "in_reply_to": 3,
+        "message": "World"
+    }
+}
+```
+
 ## Notes
 - on `"Hello"`, answer with `"World"`
 - otherwise, answer with the payload
