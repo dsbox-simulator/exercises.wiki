@@ -10,7 +10,7 @@ Hinweise zur Installation finden Sie [hier](https://git.bs.informatik.uni-siegen
 
 Starten Sie den Simulator indem sie `dsbox.exe` oder `dsbox` (unter Linux) ausführen. Dann sollten sie die Benutzeroberfläche sehen.
 
-![Die DsBox Benutzerobefläche](../images/00-basic.png)
+![Die DsBox Benutzerobefläche](images/00-basic.png)
 
 Oben sehen sie eine Werkzeugleiste mit der Sie die Simulation Steuern können. in der Mitte befindet sich ein Diagram in dem Sie den logischen Verlauf der versendeten Nachrichten verfolgen können. Darunter sind zwei Auflistungen: Links eine Liste mit den Nachrichten, die Momentan im Umlauf sind, und rechts eine Liste mit Log-Nachrichten. Dort wird später das Ergebnis der Simulation auftauchen, und Sie können auch zur Fehlersuche Log-Nachrichten aus Ihrem Programm dort anzeigen.
 
@@ -31,7 +31,7 @@ Dieses Programm liest eine Zeile (also eine Nachricht) von der standard Eingabe 
 
 Um den Simulator auszuführen, brauchen Sie zwei Dinge: Ihre Implementierung, und einen Test. Für die Einführung haben wir Ihnen einen "Test" unter `00-intro.lua` bereit gestellt. Starten Sie den Simulator und laden Sie beide Programme, indem Sie oben in der Werzeugleiste den blauen Knopf drücken. Klicken Sie dann unter "Test" auf "Browse" und wählen Sie die Datei `00-intro.lua` [^2]. Unter "Server" wählen Sie die Datei, die Sie soeben erstellt haben [^3]. Die Benutzeroberfläche erkennt anhand der Dateiendung `.py`, dass es sich um ein Python Programm handelt, fügt von selber den Aufruf des `python` Interpreters ein [^8].  Dann werden mit "Save & Restart" beide Programme geladen und ausgeführt.
 
-![Der erste Start](../images/01-start.png)
+![Der erste Start](images/01-start.png)
 
 Hier sehen Sie, dass das Programm sofort eine Zeile in den Log geschrieben hat: Die erste Nachricht die das Programm erhalten hat [^4]. Der Knoten der diese Zeile geschrieben hat ist hier `server` (in den anderen Aufgaben haben die Knoten ggf. andere Namen, z.B. `s1`, `s2`, `s3`, ... o.ä.). Zusätzlich sehen sie im Lamport-Diagramm einen schwarzen Punkt, der den Zeitpunkt markiert zu dem die Zeile ausgegeben wurde.
 
@@ -45,11 +45,11 @@ print('{"src": "server", "dest": "test", "body": {"type": "hello"}}', flush=True
 
 Wir schicken dem `test` Knoten also eine Nachricht vom Typ `hello`. In der Benutzeroberfläche können sie mit dem Knopf "Restart" die Simulation neu starten (dabei wird auch Ihr Programm mit dem geänderten Code neu geladen). In der Benutzerobefläche sollte nun Ihre Nachricht auftauchen: Zum einen wird Ihre Nachricht in der "Messages" Tabelle aufgelistet. Dort werden alle Nachrichten angezeigt, die Versendet, aber noch nicht Empfangen worden sind [^7]. Zum anderen sehen Sie im Lamport-Diagram einen weißen Punkt zur Zeit wo die Nachricht gesendet wurde. Hierbei werden Sie eventuell eine Merkwürdigkeit entdecken: Manchmal wird die gesendete Nachricht _vor_ der Log-Nachricht auftauchen, und manchmal danach (Sie können auch den Knopf "Restart" mehrmals verwenden um das Phänomen zu beobachten). Und das obwohl wir im Programm definitiv _erst_ die Log-Nachricht schreiben, und _dann_ die `hello` Nachricht. Wie kann das sein? Das hat technische Gründe: Die Simulation liest die standard Ausgabe und standard Fehlerausgabe von jedem Knoten parallel aus, und dabei kann es vorkommen, dass Nachrichten und Log-Zeilen miteinander vertauscht werden.
 
-![Der erste Nachrichtenaustausch](../images/02-received.png)
+![Der erste Nachrichtenaustausch](images/02-received.png)
 
 Die Nachricht wurde bisher nur versendet, aber der Empfänger (`test`) hat sie noch nicht empfangen. Das liegt daran, dass die Simulation standardmäßig pausiert startet: Knoten können agieren, Nachrichten senden, Log-Zeilen drucken etc., aber es finden kein Nachrichtenaustausch statt, ohne dass der Benutzer die Simulation fortführt. Drücken Sie den Knopf "Step" um eine einzelne ausstehende Nachricht von der Simulation zustellen zu lassen.
 
-![Einführung erfolgreich beended](../images/03-finished.png)
+![Einführung erfolgreich beended](images/03-finished.png)
 
 Hier sehen Sie jetzt, dass der `test` Knoten die Nachricht empfangen hat, und außerdem sofort eine weitere Nachricht versendet hat. Darunter in der Tabelle sehen sie, dass der Knoten mit der selben Nachricht antwortet, die ihm gesendet wurde (beachten Sie, dass die felder "From" und "To" vertauscht sind). Mit einem weiteren Klick auf "Step" wird auch diese Nachricht zugestellt. Da der `server` Knoten nicht auf diese Nachricht reagiert, wird ab hier nichts weiter geschehen, wenn "Step" geklickt wird. Um diese Nachricht tatsächlich zu lesen, muss unser Programm wiederum ein Zeile einlesen. Danach können wir auch diese Nachricht beispielsweise als Log-Zeile ausgeben und eine weitere Nachricht versenen:
 
