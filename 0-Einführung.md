@@ -18,7 +18,7 @@ Oben sehen sie eine Werkzeugleiste mit der Sie die Simulation Steuern können. i
 
 Um eine Aufgabe zu lösen müssen Sie jeweils ein Programm schreiben, welches die Anforderungen der Aufgabe implementiert. Dieses Programm stellt dann einen Knoten im Verteilten System dar. Wie bereits erwähnt empfängt ein Knoten Nachrichten, indem es eine Zeile auf der standard Eingabe liest, und sendet Nachrichten indem es eine Zeile auf der standard Ausgabe ausgibt. Diese Nachrichten müssen immer im [JSON](https://www.json.org) format sein (mehr dazu später). Zusätzlich kann ein Knoten aber Zeilen auf der standard Fehlerausgabe ausgeben, die dann als Log-Nachrichten in der Benutzeroberfläche auftauchen.
 
-Die Aufgaben werden Sie in [Python](www.python.org) implementieren, stellen sie dazu sicher, dass Sie Python installiert haben [^6]. Für einen ersten Test, erstellen Sie eine neue Python Datei (z.B. `00-intro.py`) in Ihrem bevorzugten Editor (z.B. [Visual Studio Code](code.visualstudio.com)) mit folgendem Inhalt:
+Die Aufgaben werden Sie in [Python](https://www.python.org) implementieren, stellen sie dazu sicher, dass Sie Python installiert haben [^6]. Für einen ersten Test, erstellen Sie eine neue Python Datei (z.B. `00-intro.py`) in Ihrem bevorzugten Editor (z.B. [Visual Studio Code](https://code.visualstudio.com)) mit folgendem Inhalt:
 
 ```python
 import sys
@@ -106,6 +106,6 @@ Der `body` einer Nachricht kann neben dem Feld `type` auch noch beliebige weiter
 
 [^5]: Der `test` Knoten wird in jeder Aufgabe auftauchen, ist aber selten ein richtiger "Teilnehmer" im System. Oft wird er nur benutzt um Log Nachrichten auszugeben, z.B. Wenn ihr Test erfolgreich durchgelaufen ist.
 
-[^6]: Um zu Prüfen ob Ihre Python-Installation korrekt funktioniert, öffnen Sie ein Terminal und führen Sie den Befehl `python --version` (oder `python3 --version`) aus. Dieser sollte so etwas wie `Python 3.13.9` ausgeben, und keinen Fehler produzieren. Ist dies nicht der Fall, stellen Sie sicher, dass Python korrekt installier ist, und in der Umgebungsvariable `PATH` vorhanden ist (mehr dazu [hier](realpython.com/add-python-to-path))
+[^6]: Um zu Prüfen ob Ihre Python-Installation korrekt funktioniert, öffnen Sie ein Terminal und führen Sie den Befehl `python --version` (oder `python3 --version`) aus. Dieser sollte so etwas wie `Python 3.13.9` ausgeben, und keinen Fehler produzieren. Ist dies nicht der Fall, stellen Sie sicher, dass Python korrekt installier ist, und in der Umgebungsvariable `PATH` vorhanden ist (mehr dazu [hier](https://realpython.com/add-python-to-path))
 
 [^7]: Mit dem Schalter "Show all messages" können auch Nachrichten angezeigt werden die bereits empfangen worden sind.
