@@ -10,7 +10,7 @@ In dieser Übung sollen Sie eine Uhr über Cristians Algorithmus synchronisieren
 
 Der Test läuft so lange bis die Uhren der beiden Knoten zu weit auseinander driften (100ms). Da die genauen Parameter zum Uhren-Drift zufällig vom Test gewählt werden, wird der Test unterschiedliche Ergebnisse liefern. Im Schnitt sollte Ihre Implementierung 5-10 erfolgreiche Versuche produzieren, before die Uhren zu weit driften.
 
-Hinweise
+## Hinweise
 - Alle Uhrzeiten in diesem Test sind dargestellt in Sekunden seit dem 1. Januar 1970 um 0:00 Uhr, als Gelitkommazahl mindestens bis auf die Millisekunde genau. Praktischerweise bietet Python mit dem [`time`](https://docs.python.org/3/library/time.html) modul eine Funktion `time()` die genau diese Zahl liefert
 - Python bietet keine möglichkeit die Uhr zu "stellen". Sie müssen die ausgabe der `time.time()` Funktion manuell korrigieren. Wenn Sie nach Cristians Methode die Aktuelle Uhrzeit berechnet haben, bestimmen Sie differenz zur aktuellen Uhrzeit von `time.time()` und rechnen Sie diese für folgende Anfragen immer auf den Wert von `time.time()`.
 - Führen Sie diesen Test immer über den "Resume" Knopf aus. Wenn Sie versuchen die Simulation Schritt für Schritt auszuführen, wird es keine Erfolgreichen Versuche nach der Synchronisation geben. Der Grund dafür ist natürlich, dass die Uhren weiter laufen, während Sie in der Benutzerobefläche die Simulation angehalten haben. Dementsprechend werden die Uhren schon bei der ersten `time` Anfrage wahrscheinlich zu weit gedriftet sein
