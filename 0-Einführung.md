@@ -37,7 +37,7 @@ Hier sehen Sie, dass das Programm sofort eine Zeile in den Log geschrieben hat: 
 
 Da das Programm lediglich die erste erhaltene Nachricht als Log ausgibt, können wir Praktischerweise heir ein Beispiel für eine korrekt formatierte Nachricht sehen. Die Nachricht kam von der Quelle `core` (`"src": "core"`) und ging das Ziel `server` ( `"dest": "server"`, Ihr Programm in diesem Fall) und hat einen Nachrichteninhalt (`"body": {...}`). Der Inhalt wiederum besteht aus einem Nachrichtentyp `init` (`"type": "init"`) und dem Feld `"name": "server"`. Hier informiert also die Simulation (`core`) den neu gestarteten Knoten mit einer `init`-Nachricht darüber wie dieser Knoten im Folgenden heißt. Jeder gestartete Knoten bekommt als erstes eine solche Nachricht geschickt.
 
-Mit diesem Wissen können wir nun unsere eigenen Nachrichten verfassen. Im Lamport-Diagramm sehen Sie einen weiteren Knoten mit dem Namen `test` neben ihrem eigenen[^5]. Diesem Knoten möchten wir nun eine Nachricht senden: Dazu müssen wir lediglich eine Korrekt formatierte Nachricht auf der standard Ausgabe ausgeben. Erweitern Sie Ihr Programm um folgende Zeile:
+Mit diesem Wissen können wir nun unsere eigenen Nachrichten verfassen. Im Lamport-Diagramm sehen Sie einen weiteren Knoten mit dem Namen `test` neben ihrem eigenen[^5]. Diesem Knoten möchten wir nun eine Nachricht senden: Dazu müssen wir lediglich eine korrekt formatierte Nachricht auf der standard Ausgabe ausgeben. Erweitern Sie Ihr Programm um folgende Zeile:
 
 ```python
 print('{"src": "server", "dest": "test", "body": {"type": "hello"}}', flush=True)
@@ -93,7 +93,7 @@ Die Felder `src`, `dest`, `body` und `type` werden sind erforderlich für die Si
 }
 ```
 
-Diese Nachricht hat die `id` 3 und ist eine Antwort auf die Nachricht mit der `id` 2. Ids werden von der Simulation selber nicht verarbeitet, aber von den Tests in manchen Aufgaben verwendet, und die Korrekte Handhabung vom `in_reply_to` Feld wird verlangt.
+Diese Nachricht hat die `id` 3 und ist eine Antwort auf die Nachricht mit der `id` 2. Ids werden von der Simulation selber nicht verarbeitet, aber von den Tests in manchen Aufgaben verwendet, und die korrekte Handhabung vom `in_reply_to` Feld wird verlangt.
 
 Der `body` einer Nachricht kann neben diesen Feldern auch noch beliebige weitere Felder enthalten. Diese Felder (inklusive `type`) werden von der Simulation selber auch nicht beachtet, aber die Tests der Aufgaben werden vorgaben machen welche Nachrichtentypen (`type`) es gibt, und welche weiteren Felder im Nachrichteninhalt vorhanden sein müssen.
 
