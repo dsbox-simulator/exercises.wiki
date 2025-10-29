@@ -79,7 +79,7 @@ In der Einführung haben Sie bereits den größten Teil des Nachrichten-Formats 
 }
 ```
 
-Die Felder `src`, `dest`, `body` und `type` werden sind erforderlich für die Simulation und müssen in Jeder Nachricht vorhanden sein. Zudem kann jede Nachricht optional noch ein Feld `id` und ein Feld `in_reply_to` in `body` haben. Mit diesen Feldern könne Nachrichten eindeutige `id`s vergeben werden, und wenn eine Nachricht ein Antwort auf eine bestimmt andere Nachricht darstellt, kann dessen `id` in das `in_reply_to` feld geschrieben werden.
+Die Felder `src`, `dest`, `body` und `type` sind erforderlich für die Simulation und müssen in Jeder Nachricht vorhanden sein. Zudem kann jede Nachricht optional noch ein Feld `id` und ein Feld `in_reply_to` in `body` haben. Mit diesen Feldern könne Nachrichten eindeutige `id`s vergeben werden, und wenn eine Nachricht ein Antwort auf eine bestimmt andere Nachricht darstellt, kann dessen `id` in das `in_reply_to` feld geschrieben werden.
 
 ```json
 {
