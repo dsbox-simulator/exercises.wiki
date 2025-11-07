@@ -20,7 +20,7 @@ The test sends a random number of messages from random sources with random conte
 - Adittionally a function for logging a line to the user interface can be convenient to have (that handles `print` with the appropriate parameters)
 - Last but not least, in every exercise you will have to receive an `init` message at the start of your program. Maybe you can also create a function that receives a single message, and then returns the `name` from the message body.
 
-## Beispiele
+## Examples
 For the message:
 ```json
 {
