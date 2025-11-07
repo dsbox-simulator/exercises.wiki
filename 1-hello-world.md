@@ -1,6 +1,6 @@
 # Hello, World!
 
-> As always, make sure you have a current copy of the [exercise repositories](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
+> As always, make sure you have a current copy of the [exercise repositorie's](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
 
 In this first exercise, you should further familiarize yourself with the simulator on your own and lay the groundwork for the next tasks. To do this, there is a small task to complete: Write a node that responds to messages of type `echo` with an appropriate reply. Each message also contains an `id` and a `message`. The following must apply to each antwork:
 
