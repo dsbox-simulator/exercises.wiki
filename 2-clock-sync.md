@@ -1,5 +1,7 @@
 # Uhren Synchronisation
 
+> As always, make sure you have a current copy of the [exercise repositories](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
+
 In dieser Übung sollen Sie eine Uhr über Cristians Algorithmus synchronisieren. Dazu gibt es einen Knoten `clock`, mit dem Sie sich synchronisieren sollen. Um zu Prüfen, ob Ihre synchronisation (zumindest einmalig) funktioniert, sendet `clock` danach regelmäßige Anfragen, auf die Sie mit Ihrer eigenen Uhrzeit antworten sollen. Es ist also folgender Ablauf zu implementieren:
 
 - Zu Anfang wartet `clock` auf eine Anfrage mit `"type": "sync"` (ohne weiteren Inhalt)
