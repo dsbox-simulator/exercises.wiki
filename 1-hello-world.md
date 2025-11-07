@@ -1,17 +1,17 @@
 # Hello, World!
 
-> As always, make sure you have a current copy of the [exercise repositorie's](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
+> As always, make sure you have a current copy of the [exercise repositories](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
 
 In this first exercise, you should further familiarize yourself with the simulator on your own and lay the groundwork for the next tasks. To do this, there is a small task to complete: Write a node that responds to messages of type `echo` with an appropriate reply. Each message also contains an `id` and a `message`. The following must apply to each antwork:
 
 - The message type `type` must be `echo_ok`.
 - The reply must have the `in_reply_to` field set to the `id` of the received message (the reply itself does not need to have an `id`).
-- If `message` contains `“Hello”`, the `message` field in the reply must be set to `“World”`.
+- If `message` contains `"Hello"`, the `message` field in the reply must be set to `"World"`.
 - Otherwise, the `message` field in the reply must have the same value as in the received message.
 
 To do this, you not only need to be able to receive messages, but also to decode and manipulate them. Python offers a module called `json`, which you can use to parse a message from a JSON string into a dictionary and to serialize a dictionary back into a JSON string. This makes it easy to manipulate messages without having to edit strings manually. Take a look at the [documentation](https://docs.python.org/3/library/json.html) and research how to encode and decode JSON objects in Python.
 
-The test sends a random number of messages from random sources with random content. So you need to be prepared to respond to any number of messages. When the test is finished, the function `sys.stdin.readline` in your program will return an empty string (`“”`) or `None`. This tells you that the “connection” has been interrupted and you no longer need to process any more messages.
+The test sends a random number of messages from random sources with random content. So you need to be prepared to respond to any number of messages. When the test is finished, the function `sys.stdin.readline` in your program will return an empty string (`""`) or `None`. This tells you that the "connection" has been interrupted and you no longer need to process any more messages.
 
 ## Tips
 - For each message, think about what each field in the reply (e.g. `src`, `dest`, ...) has to be set to.
@@ -69,4 +69,3 @@ the following reply is expected:
         "message": "World"
     }
 }
-```
