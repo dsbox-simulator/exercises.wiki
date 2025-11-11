@@ -94,7 +94,7 @@ To re-cap: your program first receives a message (the `init` message) and logs i
 
 Congratulations! You can now move on to the [Hello, World!](1-hello-world) exercise.
 
-## on the message format
+## On the message format
 
 In the introduction, you already learned about most of the message format. Each message is a JSON object with fields for the sender and recipient, as well as message body:
 
