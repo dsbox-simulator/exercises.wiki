@@ -1,29 +1,29 @@
-# Vektor Uhren
+# Vector Clocks
 
 > As always, make sure you have a current copy of the [exercise repositories](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
 
-In dieser Aufgabe sollen sie eine Knoten in einem Verteilten System implementieren, welches mit Vektor Uhren arbeitet. Ihr Knoten soll Nachrichten empfangen können, die einen Vektor Zeitstempel enthalten, und dann mit einer Antwort antworten, die wiederum einen korrekten Zeitstemple enthalten. Die eigentlichen Nachrichten selbst sind dabe nicht von bedeutung: In dieser Aufgabe werden nur leere (bis auf den Zeitstemple) Nachrichten mit `"type": "msg"` ausgetauscht. Dazu implementieren sie folgenden Ablauf:
+In this task, you are going to implement a node in a distributed system that works with vector clocks. Your node should be able to receive messages containing a vector timestamp and then respond with a reply that also contains a correct timestamp. The actual messages themselves are irrelevant: in this task, only empty messages (except for the timestamp) with `"type": "msg"` are exchanged. To do this, you implement the following sequence:
 
-- Nach der üblichen Initialisierungs-Nachricht bekommen Sie eine Nachricht mit `"type": "all_servers"`, und einem Feld `servers`: Ein Array, in welchem die Namen der einzelnen Teilnehmer stehen. Ihre Implementierung ist nicht immer der erste Eintrag in diesem Array, also merken Sie sich welchen Index Sie in diesem Array belegen. Bei `"servers": ["s1", "s2", "s3"]` und `"own_name": "s2"` sind Sie also der Knoten an Index 1.
-- danach müssen Sie auf jede Nachricht (die immer `"type": "msg"` haben wird) mit einer Antwort (auch `"type": "msg"`) und der korrekten Vektor-Zeit Antworten
-- Vektor-Zeitstempel werden als Arrays von Ganzzahlen im Feld `clock` übertragen. Die Zuordnung der einzelnen Stempel zu den jeweiligen Teilnehmer bezieht sich auf das in `all_servers` Array. Bei `"servers": ["s1", "s2", "s3"]` und `"clock": [0, 2, 1]` hat der Knoten `"s2"` also den Zeitstempel `2`.
+- After the usual initialization message, you will receive a message with `"type": "all_servers"` and a field `servers`: an array containing the names of the individual participants. Your implementation is not always the first entry in this array, so make a note of which index you occupy in this array. For `"servers": ["s1", "s2", "s3"]` and `"name": "s2"`, you are the node at index 1.
+- You must then respond to each message (which will always have `"type": "msg"`) with a reply (also `"type": "msg"`) and the correct vector time.
+- Vector timestamps are transmitted as arrays of integers in the `clock` field. The assignment of the individual stamps to the respective participants refers to the array `all_servers`. With `"servers": ["s1", "s2", "s3"]` and `"clock": [0, 2, 1]`, node `"s2"` therefore has timestamp `2`.
 
 
-## Hinweise: 
-- Die ersten Nachrichten `init` und `all_servers` haben noch keinen Zeitstempel, und sollten auch nicht eingerechnet werden (Ihr Zeitstemple soll also bei `[0, 0, ... 0]` _nach_ diesen beiden Nachrichten beginnen)
-- Wenn Sie eine Nachricht empfangen und beantworten müssen Sie Ihren Zeitstempel zwei mal hochzählen: Ein mal für den Empfang und ein mal für den Versand.
+## Tips: 
+- The first messages, `init` and `all_servers`, do not yet have a timestamp and should not be included in the calculation (your timestamp should therefore start at `[0, 0, ... 0]` _after_ these two messages).
+- When you receive a message and reply to it, you must increment your timestamp twice: once for receiving and once for sending.
 
 ## Beispiel
 
-Zunächst erhalten Sie die Nachrichten `init` (wie immer) und `all_servers`:
+First, you will receive the messages `init` (as always) and `all_servers`:
 ```json
-{"src": "core", "dest": "s3", "body": {"type": "init", "own_name": "s3"}}
+{"src": "core", "dest": "s3", "body": {"type": "init", "name": "s3", ...}}
 ```
 ```json
 {"src": "core", "dest": "s3", "body": {"type": "all_servers", "servers": ["s1", "s2", "s3"]}}
 ```
 
-Ihr Knoten ist also `s3` mit Index `2`. Sei danach die erste Nachricht
+So your node is `s3` with index `2`. Let the first message be
 ```json
 {
     "src": "s1",
@@ -34,7 +34,7 @@ Ihr Knoten ist also `s3` mit Index `2`. Sei danach die erste Nachricht
     }
 }
 ```
-dann wird die folgende Antwort erwartet
+then the following response is expected
 ```json
 {
     "src": "s3",
@@ -45,7 +45,7 @@ dann wird die folgende Antwort erwartet
     }
 }
 ```
-Und Ihr gespeicherter Zeitstempel ist nun `[2, 1, 2]`. Folgt darauf eine Nachricht
+And your stored timestamp is now `[2, 1, 2]`. If a message follows
 ```json
 {
     "src": "s1",
@@ -56,7 +56,7 @@ Und Ihr gespeicherter Zeitstempel ist nun `[2, 1, 2]`. Folgt darauf eine Nachric
     }
 }
 ```
-dann wird die folgende Antwort erwartet
+then the following response is expected
 ```json
 {
     "src": "s3",
