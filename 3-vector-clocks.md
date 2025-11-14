@@ -37,7 +37,7 @@ So your node is `s3` with index `2`. Let the first message be
 }
 ```
 No reply is expected and your stored timestamp is now `[2, 1, 1]`. 
-If the following message is
+If the next received message is
 ```json
 {
     "src": "s1",
