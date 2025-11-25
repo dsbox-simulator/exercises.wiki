@@ -24,5 +24,5 @@ At some later point, your server will then receive a `"get_snapshot"` to which y
 ## Tips
 
 - You will need some way of determining if you still need to record messages from a given sender or not. A [set](https://docs.python.org/3/tutorial/datastructures.html#sets) can also be helpful here.
-- Additionally, when receiving a `"snapshot"` message you need some way of determining wether you are already recording a snapshot or have to initiate a new one
+- Additionally, when receiving a `"snapshot"` message you need some way of determining whether you are already recording a snapshot or have to initiate a new one
 - When initiating a snapshot and saving your local sate, make sure to actually create a copy of the current state. Since the snapshot at the end should contain a list of strings (as apposed to a set), the set can be conveniently copied into a list using `list(data)` (where `data` is your current local state).
