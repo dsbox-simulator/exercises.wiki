@@ -12,7 +12,7 @@ Then, there are two message types that are easy to handle, and provide you with 
 - a message of type `"insert"` will be sent to you with field named `"data"` containing a string. This string has be added to an initially empty set of strings that your server needs to retain.
 - conversly a message type `"insert"` will be sent to you with `"data"` field, to indicate that you need to remove that string from your set
 
-These messages should be easy to handle by using pythons [sets](https://docs.python.org/3/tutorial/datastructures.html#sets). You do not need to worry about duplicates or anythin else, the simulation will only send you `"insert"` messages for data that is not already in your set and `"remove"` messages for data that is.
+These messages should be easy to handle by using pythons [sets](https://docs.python.org/3/tutorial/datastructures.html#sets). You do not need to worry about duplicates, the simulation will only send you `"insert"` messages for data that is not already in your set and `"remove"` messages for data that is.
 
 Now for the actual algorithm to be implemented. At some point, your implementation will receive a message of type `"snapshot"` (without further fields) from the `test` node, that indicates that you should now initiate a snapshot acdording to the algorithm. This means saving your local state and sending a marker message to all other servers. Marker messages are also of type `"snapshot"` without further fields. Then, for each server, record all messages from the point the snapshot was started up to the point you received a `"snapshot"` message from that server. This should conclude the snapshot.
 
