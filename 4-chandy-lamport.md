@@ -5,7 +5,7 @@
 In this exercise you should implement the snapshot algorithm developed by Leslie Lamport and K. Mani Chandy. In order to do so, there are
 a few more messages that you need to handle in this exercise. First of all, the initialisation routine follows the one from the [previous](3-vector-clocks) exercise:
 
-- After the usual initialization message, you will receive a message with `"type": "all_servers"` and a field `servers`: an array containing the names of the individual participants. Your implementation is not always the first entry in this array, so make a note of which index you occupy in this array. For `"servers": ["s1", "s2", "s3"]` and `"name": "s2"`, you are the node at index 1.
+- After the usual initialization message, you will receive a message with `"type": "all_servers"` and a field `servers`: an array containing the names of the individual participants.
 
 Then, there are two message types that are easy to handle, and provide you with some data and messages, that should be a part of your snapshot:
 
