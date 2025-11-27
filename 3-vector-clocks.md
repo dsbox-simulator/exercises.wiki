@@ -11,7 +11,7 @@ In this task, you are going to implement a node in a distributed system that wor
     2. a message wth `"type": "request"` requires you to reply with a message with `"type": "reply"` and, of course, your clock.
 
 
-## Tips: 
+## Hints: 
 - The first messages, `init` and `all_servers`, do not yet have a timestamp and should not be included in the calculation (your timestamp should therefore start at `[0, 0, ... 0]` _after_ these two messages).
 - Keep in mind that _receiving_ a message is considered and event, as well as _sending_ a message. So when you reply to a request, you should have incremented your own clock twice.
 
