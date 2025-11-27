@@ -7,10 +7,10 @@ a few more messages that you need to handle in this exercise. First of all, the 
 
 - After the usual initialization message, you will receive a message with `"type": "all_servers"` and a field `servers`: an array containing the names of the individual participants.
 
-Then, there are two message types that are easy to handle, and provide you with some data and messages, that should be a part of your snapshot:
+Then, you will receive messages of four different types. Two message types provide you with some data, the other two message types are related to the snapshot algorithm. The data related messages are:
 
 - a message of type `"insert"` will be sent to you with field named `"data"` containing a string. This string has be added to an initially empty set of strings that your server needs to retain.
-- conversly a message type `"insert"` will be sent to you with `"data"` field, to indicate that you need to remove that string from your set
+- conversly a message type `"remove"` will be sent to you with `"data"` field, to indicate that you need to remove that string from your set
 
 These messages should be easy to handle by using pythons [sets](https://docs.python.org/3/tutorial/datastructures.html#sets). You do not need to worry about duplicates, the simulation will only send you `"insert"` messages for data that is not already in your set and `"remove"` messages for data that is.
 
