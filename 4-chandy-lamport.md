@@ -19,7 +19,7 @@ Now for the actual algorithm to be implemented. At some point, your implementati
 At some later point, your server will then receive a `"get_snapshot"` to which you must reply with a message (also of type `"get_snapshot"`) and two fields:
 
 - A field `"data"` containing a list of strings, which represents the local state for your snapshot
-- A field `"messages"` containing a list of message that were recorded as part of the snapshot
+- A field `"messages"` containing a list of messages that were recorded as part of the snapshot
 
 ## Tips
 
