@@ -10,13 +10,13 @@ a few more messages that you need to handle in this exercise. First of all, the 
 Then, you will receive messages of five different types. Two message types provide you with some data, the other three message types are related to the snapshot algorithm. The data related messages are:
 
 - a message of type `"insert"` will be sent to you with field named `"data"` containing a string. This string has be added to an initially empty set of strings that your server needs to retain.
-- conversly a message type `"remove"` will be sent to you with `"data"` field, to indicate that you need to remove that string from your set
+- conversly a message type `"remove"` will be sent to you with `"data"` field, to indicate that you need to remove that string from your set.
 
 These messages should be easy to handle by using pythons [sets](https://docs.python.org/3/tutorial/datastructures.html#sets). You do not need to worry about duplicates, the simulation will only send you `"insert"` messages for data that is not already in your set and `"remove"` messages for data that is.
 
-Now for the actual algorithm to be implemented. At some point, your implementation will receive a message of type `"start_snapshot"` (without further fields) from the `test` node, that indicates that you should now initiate a snapshot acdording to the algorithm. This means saving your local state and sending a marker message to all other servers. Marker messages are also of type `"marker"` without further fields. Then, for each server, record all messages from the point the snapshot was started up to the point you received a `"marker"` message from that server. This should conclude the snapshot.
+Now for the actual algorithm to be implemented. At some point, your implementation will receive a message of type `"start_snapshot"` (without further fields) from the `test` node, that indicates that you should now initiate a snapshot acdording to the algorithm. This means saving your local state and sending a marker message to all other servers. Marker messages are of type `"marker"` without further fields. Then, for each server, record all messages from the point the snapshot was started up to the point you received a `"marker"` message from that server. This should conclude the snapshot.
 
-At some later point, your server will then receive a `"get_snapshot"` to which you must reply with a message (of type `"snapshot"`) and two fields:
+At some later point, your server will then receive a `"get_snapshot"` message to which you must reply with a message of type `"snapshot"` with two fields:
 
 - A field `"data"` containing a list of strings, which represents the local state for your snapshot
 - A field `"messages"` containing a list of messages that were recorded as part of the snapshot
