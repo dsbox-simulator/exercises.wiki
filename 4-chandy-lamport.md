@@ -7,7 +7,7 @@ a few more messages that you need to handle in this exercise. First of all, the 
 
 - After the usual initialization message, you will receive a message with `"type": "all_servers"` and a field `servers`: an array containing the names of the individual participants.
 
-Then, you will receive messages of five different types. Two message types provide you with some data, the other two message types are related to the snapshot algorithm. The data related messages are:
+Then, you will receive messages of five different types. Two message types provide you with some data, the other three message types are related to the snapshot algorithm. The data related messages are:
 
 - a message of type `"insert"` will be sent to you with field named `"data"` containing a string. This string has be added to an initially empty set of strings that your server needs to retain.
 - conversly a message type `"remove"` will be sent to you with `"data"` field, to indicate that you need to remove that string from your set
