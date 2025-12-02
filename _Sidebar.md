@@ -7,3 +7,5 @@
 ### Exercises
 - [1: Hello, World!](1-hello-world)
 - [2: Clock Sync](2-clock-sync)
+- [3: Vector Clocks](3-vector-clocks)
+- [4: Chandy Lamport](4-chandy-lamport)
