@@ -1,9 +1,8 @@
-# Chandy Lamport algorithm
+# Chandy Lamport Algorithm
 
 > As always, make sure you have a current copy of the [exercise repositories](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
 
-In this exercise you should implement the snapshot algorithm developed by Leslie Lamport and K. Mani Chandy. In order to do so, there are
-a few more messages that you need to handle in this exercise. First of all, the initialisation routine follows the one from the [previous](3-vector-clocks) exercise:
+In this exercise you should implement the snapshot algorithm developed by Leslie Lamport and K. Mani Chandy. In order to do so, there are a few more messages that you need to handle in this exercise. First of all, the initialisation routine follows the one from the [previous](3-vector-clocks) exercise:
 
 - After the usual initialization message, you will receive a message with `"type": "all_servers"` and a field `servers`: an array containing the names of the individual participants.
 
