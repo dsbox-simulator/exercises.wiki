@@ -30,6 +30,7 @@ In order for the algorithm to work, all messages (except for the initialisation)
 - the order of names in `"all_servers"` is garanteed to be the same across all nodes. This might be important when trying to determine priority of different `"lock"` requests.
 - remember to not send a `"lock"` request message to `"res"` itself by accident (it is included in `"all_servers"`). It will emit an error and the test will fail.
 - When receiving a new operation to perform, since you cannot immediately access the resource, you might need to save the operation somewhere so that you know what to do when you finally have the `"lock_ok"` of the other nodes.
+- for simplicity, in this exercise you only have to process a single opearation, so no need tp worry about receiving a new operation while still processing a previous one
 - just like in the [vector clocks](3-vector-clocks) exercise, receiving a message is a distinct event from sending a message.
 
 
