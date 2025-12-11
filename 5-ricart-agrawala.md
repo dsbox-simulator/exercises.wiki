@@ -16,7 +16,7 @@ In order to interact with the resource in `"res"`, it supports the following mes
 - in order to retreive the  current value, you must send a message of type `"read"` to `"res"`, to which it will respond with a message of type `"read_ok"` with a field called `"value"` containing the current value of the resource.
 - in order to save a new value, you must send a message of type `"write"` to `"res"`, with a field called `"value"` containing the new value. `"res"` will respond with a message of type `"write_ok"`.
 
-During an update, i.e., between `"read"` and `"write"` the resource must not be accessed by another node, otherwise an error is emitted and the test fails. So it is up to you to coordinate the nodes.
+During an update, i.e., between `"read"` and `"write"` the resource must not be accessed by another node, otherwise an error is emitted and the test fails. So it is up to you to coordinate the nodes in order to ensure mutual exclusion.
 
 For the ricart-agrawala implementation, two further message types are necessary:
 
