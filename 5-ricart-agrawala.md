@@ -13,7 +13,7 @@ After initialisation you will receive an operation from the `"test"` node, which
 
 In order to interact with the resource in `"res"`, it supports the following message types, sent by a node:
 
-- in order to retreive the  current `"value"`, you must send a message of type `"read"` to `"res"`, to which it will respond with a message of type `"read_ok"` with a field called `"value"` containing the current value of the resource.
+- in order to retreive the  current value, you must send a message of type `"read"` to `"res"`, to which it will respond with a message of type `"read_ok"` with a field called `"value"` containing the current value of the resource.
 - in order to save a new `"value"`, you must send a message of type `"write"` to `"res"`, with a field called `"value"` containing the new value. `"res"` will respond with a message of type `"write_ok"`.
 
 These two message types must go in pairs: Between `"read"` and `"write"` the resource must not be accessed by another node, otherwise an error is emitted and the test fails. So it is up to you to coordinate the nodes.
