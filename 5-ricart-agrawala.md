@@ -18,7 +18,7 @@ In order to interact with the resource in `"res"`, it supports the following mes
 
 During an update, i.e., between `"read"` and `"write"` the resource must not be accessed by another node, otherwise an error is emitted and the test fails. So it is up to you to coordinate the nodes in order to ensure mutual exclusion.
 
-For the ricart-agrawala implementation, two further message types are necessary:
+For the implementation of the Ricart Agrawala algorithm, two further message types are necessary:
 
 - when a node wants to access the resource, it must send a message with `"type": "lock"` to the other nodes.
 - when a node wants to signal that another node that has sent a `"lock"` message may proceed, it should send a message with `"type": "lock_ok"` to that node.
