@@ -10,3 +10,4 @@
 - [3: Vector Clocks](3-vector-clocks)
 - [4: Chandy Lamport](4-chandy-lamport)
 - [5: Ricart Agrawala](5-ricart-agrawala)
+- [6: Remote Write Protocol](6-remote-write)
