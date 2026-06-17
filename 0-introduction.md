@@ -4,18 +4,18 @@ This introduction is intended to familiarise you with the distributed systems si
 `dsbox` simulates a distributed system by starting the individual (simulated) nodes as separate processes,
 which can then exchange messages with each other via their standard input and output in [JSON](https://www.json.org) format.
 
-For this introduction (and every exercise) you will need a copy of the source code of the [exercise repository](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) on your computer. You can clone the repository with
+For this introduction (and every exercise) you will need a copy of the source code of the [exercise repository](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises) on your computer. You can clone the repository with
 ```
-git clone https://git.bs.informatik.uni-siegen.de/dsbox/exercises.git
+git clone https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises.git
 ```
-or download it as a zip file [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
+or download it as a zip file [here](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises/-/archive/main/dsbox-exercises-main.zip?ref_type=heads).
 
 
 ## DsBox
 
-Installation instructions can be found [here](https://git.bs.informatik.uni-siegen.de/dsbox/simulator/releases/latest) (only accessible via the university network/VPN).
+Installation instructions can be found [here](https://gitlab.git.nrw/Felix.Breitweiser/dsbox)
 
-Start the simulator by running `dsbox.exe` or `dsbox` (on Linux). You should then see the user interface.
+Start the simulator by running `target\release\dsbox.exe` or `target/release/dsbox` (on Linux). You should then see the user interface.
 
 ![the dsbox user interface](images/00-basic.png)
 

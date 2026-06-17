@@ -1,6 +1,6 @@
 # Primary Based Remote Write Protocol for Sequential Consistency
 
-> As always, make sure you have a current copy of the [exercise repositories](https://git.bs.informatik.uni-siegen.de/dsbox/exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://git.bs.informatik.uni-siegen.de/dsbox/exercises/archive/main.zip).
+> As always, make sure you have a current copy of the [exercise repositories](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises/-/archive/main/dsbox-exercises-main.zip?ref_type=heads).
 
 In this exercise you will be implementing the primary based remote write protocol for sequential consistency. Since the protocol relies on two different types of nodes (a primary server and several backup servers), for the first time in this exercise your implementation will be run twice (in parallel). Once as the primary server, and once as one of several backup servers. The other backup servers will be provided by the test, as usual.
 
