@@ -52,4 +52,6 @@ Note that this behaviour (probably) only happens when you use the "Resume" butto
 
 Since version 0.2.2, dated from 2025-12-11, of the simulator, it tries to be a bit cleverer in the order in which it reads and writes data to and from processes. Keep in mind that it cannot guarantee to prevent the phenomenon entirely, due to the nature of how data is exchanged through standard input and output on modern OSes.
 
+---
+
 <span id="f1">1:</span> Of course, you might have actually made a mistake in your implementaion of lamport timestamps, you should always check that first! [↩](#a1)
