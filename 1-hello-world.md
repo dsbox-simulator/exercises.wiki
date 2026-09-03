@@ -1,6 +1,6 @@
 # Hello, World!
 
-> As always, make sure you have a current copy of the [exercise repositories](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises/-/archive/main/dsbox-exercises-main.zip?ref_type=heads).
+> As always, make sure you have a current copy of the [exercise repositories](https://github.com/dsbox-simulator/exercises.git) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://github.com/dsbox-simulator/exercises/archive/refs/heads/main.zip).
 
 > The "Test" file for this exercise is `01-hello-world.lua`
 

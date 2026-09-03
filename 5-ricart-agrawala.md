@@ -1,6 +1,6 @@
 # Ricart Agrawala Algorithm
 
-> As always, make sure you have a current copy of the [exercise repositories](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://gitlab.git.nrw/Felix.Breitweiser/dsbox-exercises/-/archive/main/dsbox-exercises-main.zip?ref_type=heads).
+> As always, make sure you have a current copy of the [exercise repositories](https://github.com/dsbox-simulator/exercises.git) source code. If you have cloned the repository you can update it with `git pull` or download the newest copy [here](https://github.com/dsbox-simulator/exercises/archive/refs/heads/main.zip).
 
 In this exercise you will implement the mutual exclusion algorithm by Glenn Ricart and Ashok Agrawala. To that end, there will be a node called "res" that you will have to coordinate exclusive access to among a number of nodes. You will also have to implement lamport timestamps for this exercise, which should be easy after you have already implemented the more complex vector clocks in [exercise 3](3-vetor-clocks). The initialisation routine should be familiar by now.
 
