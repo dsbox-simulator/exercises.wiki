@@ -6,7 +6,7 @@ which can then exchange messages with each other via their standard input and ou
 
 For this introduction (and every exercise) you will need a copy of the source code of the [exercise repository](https://github.com/dsbox-simulator/exercises.git) on your computer. You can clone the repository with
 ```
-git clone https://github.com/dsbox-simulator/exercises.git.git
+git clone https://github.com/dsbox-simulator/exercises.git
 ```
 or download it as a zip file [here](https://github.com/dsbox-simulator/exercises/archive/refs/heads/main.zip).
 
